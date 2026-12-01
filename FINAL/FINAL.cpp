@@ -152,7 +152,15 @@ int main()
 			{
 				int in2;
 				cout << "enter index of sportsman to change: ";cin >> in2;
-				team.changeSportsman(in2);
+				try
+				{
+					team.changeSportsman(in2);
+				}
+				catch (const out_of_range e)
+				{
+					cout << e.what() << endl;
+				}
+			
 				break;
 			}
 			case 5:
@@ -359,8 +367,23 @@ int main()
 			{
 				int in1;
 				cout << "enter index of sportsman in result to delete: ";cin >> in1;
-				res1.deleteResultByIndex(in1);
-				cout << "result deleted" << endl;
+				try
+				{
+					res1.deleteResultByIndex(in1);
+					cout << "result deleted" << endl;
+				}
+				catch (const runtime_error e )
+				{
+					cout << e.what() << endl;
+				}
+				catch (const out_of_range e )
+				{
+					cout << e.what() << endl;
+				}
+				catch (... )
+				{
+					cout <<"unknown error" << endl;
+				}
 				break;
 			}
 			case 4:
@@ -411,13 +434,13 @@ int main()
 					sumar.printScoreboard(index1, index2, index3);
 				}
 				catch (out_of_range e) {
-					cout << "out of range" <<e.what()<< endl;
+					cout <<e.what()<< endl;
 				}
 				catch (invalid_argument e) {
-					cout << "invalid argument" <<e.what()<< endl;
+					cout<<e.what()<< endl;
 				}
 				catch (runtime_error e) {
-					cout << "runtime error" <<e.what()<< endl;
+					cout <<e.what()<< endl;
 				}
 				catch (...) {
 					cout << "unknown error" << endl;

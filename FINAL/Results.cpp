@@ -7,6 +7,8 @@
 }
 
   void Results::deleteResultByIndex(int index) {
+      if (result.empty())
+          throw runtime_error("there are no results to delete");
      for (int i = 0; i < result.size(); i++)
      {
          if (result[i].sportsman.index == index)
@@ -15,8 +17,8 @@
              return;
          }
      }
-     cout << "wrong index" << endl;//<========exception here
- }
+     throw out_of_range("result index not found");
+  }
 
 bool Results::compare(const Result& a, const Result& b) {
     if (a.date.year != b.date.year)

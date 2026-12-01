@@ -29,7 +29,7 @@
 			   return;
 		   }
 	   }
-	   throw out_of_range("sportsman name not found");
+	   throw out_of_range("sportsman index not found");
   }
 
     void Competitors::changeSportsman(int index) {
@@ -98,9 +98,8 @@
 				   cout << "index: " << comp[i].index << endl;
 			   }
 		   }
-		   return;
 	   }
-	   cout << "wrong index" << endl;//moje tyt excpet
+	   throw out_of_range("sportsman index not found");
 
 
    }

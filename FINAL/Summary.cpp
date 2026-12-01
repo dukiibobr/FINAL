@@ -1,4 +1,6 @@
 #include "Summary.h"
+#include "iomanip"
+#include "string"
 
  void Summary::addSummary(Result s) {
     sumary.push_back(Sum(s));
@@ -25,7 +27,6 @@
      if (pos1 == -1 || pos2 == -1 || pos3 == -1)
      {
          throw out_of_range("index of competitor not found");
-         return;
      }
 
      if (sumary[pos1].res.competition.sports!= sumary[pos2].res.competition.sports or sumary[pos1].res.competition.sports != sumary[pos3].res.competition.sports or sumary[pos2].res.competition.sports!= sumary[pos3].res.competition.sports)
@@ -86,6 +87,7 @@
                  thirdPlace = sumary[pos1].res;
              }
          }
+
          cout << endl << endl;
 
          cout << "		             " << firstPlace.value << endl;
@@ -105,8 +107,8 @@
          cout << "         " << char(179) << string(28, ' ') << string(13, ' ') << char(179) << endl;
      }
 
-     //else
-     //    cout << "sport types of results must be same to compare fairly" << endl;
+     else
+         cout << "sport types of results must be same to compare fairly" << endl;
 
 
  }
