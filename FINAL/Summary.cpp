@@ -88,18 +88,35 @@
              }
          }
 
+
+         string firstName = firstPlace.sportsman.sportsman.name + " " +
+             firstPlace.sportsman.sportsman.surname;
+
+         string secondName = secondPlace.sportsman.sportsman.name + " " +
+             secondPlace.sportsman.sportsman.surname;
+
+         string thirdName = thirdPlace.sportsman.sportsman.name + " " +
+             thirdPlace.sportsman.sportsman.surname;
+
+         int firstSpaces = 22 - (int)firstName.size() / 2;
+         if (firstSpaces < 0)
+             firstSpaces = 0;
+
+         int secondSpaces = 23 - (int)secondName.size();
+         if (secondSpaces < 0)
+             secondSpaces = 0;
+
          cout << endl << endl;
 
          cout << "		             " << firstPlace.value << endl;
-         cout << "		        " << firstPlace.sportsman.sportsman.name << "  " << firstPlace.sportsman.sportsman.surname << "				 " << endl;
-         cout << "		       " << char(218) << string(13, char(196)) << char(191) << "				 " << endl;
+         cout <<"        " << string(firstSpaces, ' ') << firstName << endl;         cout << "		       " << char(218) << string(13, char(196)) << char(191) << "				 " << endl;
          cout << "		       " << char(179) << "     #1      " << char(179) << "				 " << endl;
          cout << "               " << secondPlace.value << "     " << char(179) << "             " << char(179) << endl;
-         cout << "        " << secondPlace.sportsman.sportsman.name << "  " << secondPlace.sportsman.sportsman.surname << char(179) << "             " << char(179) << endl;
+         cout << string(secondSpaces, ' ') << secondName << char(179) << "             " << char(179) << endl;
          cout << "         " << char(218) << string(13, char(196)) << char(217) << "             " << char(179) << endl;
          cout << "         " << char(179) << "     #2       " << "             " << char(179) << endl;
          cout << string(9, ' ') << char(179) << string(27, ' ') << char(179) << "    " << thirdPlace.value << "  " << endl;
-         cout << string(9, ' ') << char(179) << string(27, ' ') << char(179) << thirdPlace.sportsman.sportsman.name << "  " << thirdPlace.sportsman.sportsman.surname << endl;
+         cout << string(9, ' ') << char(179) << string(27, ' ') << char(179) << thirdName<< endl;
          cout << "         " << char(179) << string(27, ' ') << char(192) << string(13, char(196)) << char(191) << endl;
          cout << "         " << char(179) << string(27, ' ') << "      #3      " << char(179) << endl;
 

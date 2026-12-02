@@ -50,6 +50,13 @@ int main()
 		cout << "0			  return" << endl;
 
 		cout << "choice: ";cin >> Ichoice;
+		if (cin.fail())
+		{
+			cin.clear();
+			cin.ignore(1000, '\n');
+			cout << "wrong choice " << endl;
+			continue;
+		}
 		system("cls");
 
 		switch (Ichoice)
