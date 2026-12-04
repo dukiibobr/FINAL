@@ -2,15 +2,29 @@
 #include <iostream>
 #include <fstream>
 #include <cctype>
+#include <iomanip>
 
  void Competitors::print()const {
-	for (int i = 0; i < comp.size(); i++)
-	{
-		cout << "name: " << comp[i].sportsman.name << "/surname: " << comp[i].sportsman.surname << "/weight: " << comp[i].sportsman.weight << endl;
-		cout << "coach: " << comp[i].coach << endl;
-		cout << "country: " << comp[i].country << endl;
-		cout << "index: " << comp[i].index << endl << endl;
-	}
+
+		cout << "+----------+----------+--------+----------+------------------+\n";
+		cout << "| " << left << setw(8) << "name";
+		cout << " | " << setw(8) << "surname";
+		cout << " | " << setw(4) << "weight";
+		cout << " | " << setw(8) << "coach";
+		cout << " | " << setw(8) << "country";
+		cout << " | " << setw(4) << "index" << " | " << endl;
+		cout << "+----------+----------+--------+----------+------------------+\n";
+
+		for (int i = 0; i < comp.size(); i++)
+		{
+			cout << "| " << left << setw(8) << comp[i].sportsman.name;
+			cout << " | " << setw(8) << comp[i].sportsman.surname;
+			cout << " | " << setw(4) << comp[i].sportsman.weight;
+			cout << " | " << setw(8) << comp[i].coach;
+			cout << " | " << setw(8) << comp[i].country;
+			cout << " | " << setw(4) << comp[i].index<<"   | " << endl;
+		}
+		cout << "+----------+----------+--------+----------+------------------+\n";
 }
 
   void Competitors::addSportsman(competitors c) {

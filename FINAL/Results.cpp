@@ -1,6 +1,7 @@
 #include "Results.h"
 #include "Competitors.h"
 #include "Competitions.h"
+#include <iomanip>
 
  void Results::addResult(Result r) {
     result.push_back(r);
@@ -30,22 +31,41 @@ bool Results::compare(const Result& a, const Result& b) {
     return a.date.day < b.date.day;
 }
 
-  void Results::printByDate()const {
-      vector<Result>temp = result;
+void Results::printByDate()const {
+    vector<Result> temp = result;
 
-      sort(temp.begin(), temp.end(), compare);
+    sort(temp.begin(), temp.end(), compare);
 
-     for (int i = 0; i < temp.size(); i++)
-     {
-         cout << "sportsman: " << temp[i].sportsman.sportsman.name << "/" << temp[i].sportsman.sportsman.surname << "/weight: " << temp[i].sportsman.sportsman.weight << endl;
-         cout <<"coach: " << temp[i].sportsman.coach << endl;
-         cout <<"country: " << temp[i].sportsman.country << endl;
-         cout <<"index: " << temp[i].sportsman.index << endl;
-         cout << "sport type: " << temp[i].competition.sports << endl;
-         cout << "date : " << temp[i].date.year <<"/" << temp[i].date.month << "/" << temp[i].date.day << "/"<<endl;
-         cout << "value : " << temp[i].value << endl<<endl;
-     }
- }
+    cout << "+----------+----------+--------+------------+--------------+-------+------------+------+-------+-----+--------+\n";
+    cout << "| " << left << setw(8) << "name"
+        << " | " << setw(8) << "surname"
+        << " | " << setw(6) << "weight"
+        << " | " << setw(10) << "coach"
+        << " | " << setw(12) << "country"
+        << " | " << setw(5) << "index"
+        << " | " << setw(10) << "sport type"
+        << " | " << setw(4) << "year"
+        << " | " << setw(5) << "month"
+        << " | " << setw(3) << "day"
+        << " | " << setw(6) << "value" << " |\n";
+    cout << "+----------+----------+--------+------------+--------------+-------+------------+------+-------+-----+--------+\n";
+    for (int i = 0; i < temp.size(); i++)
+    {
+        cout << "| " << left << setw(8) << temp[i].sportsman.sportsman.name
+            << " | " << setw(8) << temp[i].sportsman.sportsman.surname
+            << " | " << setw(6) << temp[i].sportsman.sportsman.weight
+            << " | " << setw(10) << temp[i].sportsman.coach
+            << " | " << setw(12) << temp[i].sportsman.country
+            << " | " << setw(5) << temp[i].sportsman.index
+            << " | " << setw(10) << temp[i].competition.sports
+            << " | " << setw(4) << temp[i].date.year
+            << " | " << setw(5) << temp[i].date.month
+            << " | " << setw(3) << temp[i].date.day
+            << " | " << setw(6) << temp[i].value << " |\n";
+    }
+
+    cout << "+----------+----------+--------+------------+--------------+-------+------------+------+-------+-----+--------+\n";
+}
 
    vector<Result> Results::getResults() const {
       return result;

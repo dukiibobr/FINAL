@@ -7,10 +7,12 @@
 #include "Summary.h"
 #include <cstdlib>
 #include <stdexcept>
+#include <iomanip>
 using namespace std;
 
 int main()
 {
+
 	Competitors team(competitors({ "misha","boyovii",50 }, "vitya", "kolodenka",1));
 	team.addSportsman(competitors({ "sasha","opalii",50 }, "vitya", "kolodenka",22));
 

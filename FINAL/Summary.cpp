@@ -119,7 +119,6 @@
          cout << string(9, ' ') << char(179) << string(27, ' ') << char(179) << thirdName<< endl;
          cout << "         " << char(179) << string(27, ' ') << char(192) << string(13, char(196)) << char(191) << endl;
          cout << "         " << char(179) << string(27, ' ') << "      #3      " << char(179) << endl;
-
          cout << "         " << char(179) << string(28, ' ') << string(13, ' ') << char(179) << endl;
          cout << "         " << char(179) << string(28, ' ') << string(13, ' ') << char(179) << endl;
      }
